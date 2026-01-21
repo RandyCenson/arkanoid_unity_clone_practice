@@ -32,8 +32,8 @@ public class BrickSpawnAnchor : MonoBehaviour
 
         if (anchorIsTopLeft)
         {
-            float x = origin.x + (col + 0.5f) * cellSize.x;
-            float y = origin.y - (row - 0.5f) * cellSize.y;
+            float x = origin.x + (col) * cellSize.x;
+            float y = origin.y - (row) * cellSize.y;
             return new Vector3(x, y, 0f);
         }
         else
@@ -74,7 +74,7 @@ public class BrickSpawnAnchor : MonoBehaviour
         }
         if (anchorIsTopLeft)
         {
-            topLeft = new Vector3(origin.x, origin.y, 0f);
+            topLeft = new Vector3(origin.x - (cellSize.x * 0.5f), origin.y + (cellSize.y * 0.5f), 0f);
         }
         else
         {

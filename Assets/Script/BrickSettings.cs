@@ -10,7 +10,7 @@ public class BrickSettings : ScriptableObject
     public int col = 2;
 
     [Header("cell size")]
-    public Vector2 cellSize = new Vector2(0.5f, 0.5f);
+    public Vector2 cellSize = new Vector2(0.4f, 0.4f);
 
     [Header("anchor mode")]
     [Tooltip("Jika true: anchor dianggap TOP-LEFT grid. Jika false: CENTER grid.")]
