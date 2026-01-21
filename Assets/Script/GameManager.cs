@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
 
     private int lives; //curr lives
     private int score;
+    private int currentIndexLevel = 0;
     private GameState state; //curr state
 
     private void Awake()
@@ -29,12 +30,14 @@ public class GameManager : MonoBehaviour
     {
         ballManager.BallLost += OnBallLost; //Subscribe event bola jatuh
     }
-    private void ODisable()
+    private void OnDisable()
     {
         ballManager.BallLost -= OnBallLost; //Unsubscribe agar tidak dobel / memory leak
     }
     private void Start()
     {
+        currentIndexLevel = 0;
+        brickManager.SpawnFromSelectedPattern(currentIndexLevel);
         ballManager.PrepareBall();
     }
 
@@ -107,9 +110,19 @@ public class GameManager : MonoBehaviour
     public void OnLevelCleared()
     {
         Debug.Log("level cleared (OnLevelCleared)");
+        currentIndexLevel++;
+        if (!HasLevel(currentIndexLevel))
+        {
+            Debug.Log("all level completed");
+            return;
+        }
         state = GameState.Ready;
         ballManager.PrepareBall();
-        brickManager.SpawnLevel();
+        brickManager.SpawnFromSelectedPattern(currentIndexLevel);
     }
 
+    private bool HasLevel(int idx)
+    {
+        return idx >= 0 && idx < 2;
+    }
 }
