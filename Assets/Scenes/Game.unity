@@ -210,6 +210,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &162821825
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 162821827}
+  - component: {fileID: 162821826}
+  m_Layer: 0
+  m_Name: Anchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &162821826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162821825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a78cae1d89c584a93d6c6d6b101500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BrickSpawnAnchor
+  showGrid: 1
+  showOnlyWhenSelected: 0
+  brickSettings: {fileID: 11400000, guid: f5320219e471dce428293140be27408f, type: 2}
+--- !u!4 &162821827
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162821825}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.82, y: 3.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &435684514
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,7 +317,7 @@ Transform:
   m_GameObject: {fileID: 494093409}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.57, y: 0, z: 0}
+  m_LocalPosition: {x: -3.54, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -990,13 +1037,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28ac7ea8fa6efd64aa7ece715b0e5ee9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BrickManager
-  brickPrefab: {fileID: 5083738632371378975, guid: b90b3a540c9969a47b451eb997b22c25, type: 3}
+  brickPrefab:
+  - {fileID: 5083738632371378975, guid: b90b3a540c9969a47b451eb997b22c25, type: 3}
+  - {fileID: 5083738632371378975, guid: f71b94bc3188a9142b802f3c60101ab4, type: 3}
   bricksParent: {fileID: 0}
   gameManager: {fileID: 1060454142}
-  columns: 1
-  rows: 2
-  startPosition: {x: -1, y: 3}
-  spacing: {x: 0.6, y: 0.6}
+  brickSettings: {fileID: 11400000, guid: f5320219e471dce428293140be27408f, type: 2}
+  anchor: {fileID: 162821826}
 --- !u!1 &1875836012
 GameObject:
   m_ObjectHideFlags: 0
@@ -1120,3 +1167,4 @@ SceneRoots:
   - {fileID: 435684515}
   - {fileID: 514792284}
   - {fileID: 2072072758}
+  - {fileID: 162821827}
