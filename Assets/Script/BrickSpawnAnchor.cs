@@ -74,7 +74,11 @@ public class BrickSpawnAnchor : MonoBehaviour
         }
         if (anchorIsTopLeft)
         {
+<<<<<<< HEAD
+            topLeft = new Vector3(origin.x - (cellSize.x * 0.5f), origin.y + (cellSize.y * 0.5f), 0f);
+=======
             topLeft = new Vector3(origin.x, origin.y, 0f);
+>>>>>>> origin/main
         }
         else
         {
