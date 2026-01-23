@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     [Header("preference")]
     [SerializeField] private BallManager ballManager; //Referensi ke BallManager
     [SerializeField] private BrickGridManager brickManager;
+    [SerializeField] private UIManager uiManager;
 
     [Header("Rules")]
     [SerializeField] private int startingLives = 3;
@@ -39,6 +40,9 @@ public class GameManager : MonoBehaviour
         currentIndexLevel = 0;
         brickManager.SpawnFromSelectedPattern(currentIndexLevel);
         ballManager.PrepareBall();
+        uiManager.UpdateLevel(currentIndexLevel);
+        uiManager.UpdateLives(lives);
+        uiManager.UpdateScore(score);
     }
 
     private void Update()
@@ -86,11 +90,13 @@ public class GameManager : MonoBehaviour
             return;
         }
         lives--;
+        
         if (lives <= 0)
         {
             state = GameState.GameOver;
             return;
         }
+        uiManager.UpdateLives(lives);
         state = GameState.Ready;
         ballManager.PrepareBall();
     }
@@ -104,13 +110,15 @@ public class GameManager : MonoBehaviour
     public void AddScore(int amount)
     {
         score += amount;
-        Debug.Log($"Score: {score}");
+        uiManager.UpdateScore(score);
+        // Debug.Log($"Score: {score}");
     }
 
     public void OnLevelCleared()
     {
         Debug.Log("level cleared (OnLevelCleared)");
         currentIndexLevel++;
+        uiManager.UpdateLevel(currentIndexLevel);
         if (!HasLevel(currentIndexLevel))
         {
             Debug.Log("all level completed");
